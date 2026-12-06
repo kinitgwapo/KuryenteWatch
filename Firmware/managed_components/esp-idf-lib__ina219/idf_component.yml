@@ -1,0 +1,21 @@
+dependencies:
+  esp-idf-lib/esp_idf_lib_helpers:
+    version: '*'
+  esp-idf-lib/i2cdev:
+    version: '*'
+description: Driver for INA219/INA220 bidirectional current/power monitor
+discussion: https://github.com/esp-idf-lib/core/discussions
+documentation: https://esp-idf-lib.github.io/ina219/
+files:
+  exclude:
+  - docs/**/*
+issues: https://github.com/esp-idf-lib/ina219/issues
+license: BSD-3-Clause
+maintainers:
+- Ruslan V. Uss (@UncleRus) <unclerus@gmail.com>
+repository: git://github.com/esp-idf-lib/ina219.git
+repository_info:
+  commit_sha: 89670e286c6c5c0f3d93ab7ae00c63396eb04bf7
+  path: .
+url: https://github.com/esp-idf-lib/core
+version: 1.0.8
