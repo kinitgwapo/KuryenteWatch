@@ -25,10 +25,10 @@ namespace app
 
         while (true)
         {
-            ina219_get_bus_voltage(&self->Sensor, &self->bus_voltage);
-            ina219_get_shunt_voltage(&self->Sensor, &self->shunt_voltage);
-            ina219_get_current(&self->Sensor, &self->current);
-            ina219_get_power(&self->Sensor, &self->power);
+            ESP_ERROR_CHECK(ina219_get_bus_voltage(&self->Sensor, &self->bus_voltage));
+            ESP_ERROR_CHECK(ina219_get_shunt_voltage(&self->Sensor, &self->shunt_voltage));
+            ESP_ERROR_CHECK(ina219_get_current(&self->Sensor, &self->current));
+            ESP_ERROR_CHECK(ina219_get_power(&self->Sensor, &self->power));
 
             ESP_LOGI("AppSensor",
                     "VBUS: %.04f V, VSHUNT: %.04f mV, IBUS: %.04f mA, PBUS: %.04f mW",
