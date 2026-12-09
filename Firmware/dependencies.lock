@@ -31,10 +31,10 @@ dependencies:
   idf:
     source:
       type: idf
-    version: 6.1.0
+    version: 5.5.3
 direct_dependencies:
 - esp-idf-lib/ina219
 - idf
-manifest_hash: 959028e924c6ee9e449aaecd8bd9f05716615688774bb3d19987ce94909d353d
+manifest_hash: 5a8d2fde6dfda2c8b9a6aab112d0e6c6e2b8cbf39c77dc224e28e100e6491d45
 target: esp32s3
-version: 3.0.0
+version: 2.0.0
