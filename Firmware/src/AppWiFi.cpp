@@ -1,0 +1,42 @@
+#include "AppWiFi.hpp"
+
+#include "esp_wifi_config.h"
+#include "esp_log.h"
+#include "nvs_flash.h"
+
+namespace app
+{
+    static constexpr char TAG[] = "AppWiFi";
+
+    esp_err_t AppWiFi::init(void)
+    {
+        esp_err_t err = nvs_flash_init();
+
+        if (err == ESP_ERR_NVS_NO_FREE_PAGES ||
+            err == ESP_ERR_NVS_NEW_VERSION_FOUND)
+        {
+            ESP_ERROR_CHECK(nvs_flash_erase());
+            err = nvs_flash_init();
+        }
+
+        if (err != ESP_OK)
+            return err;
+
+        wifi_cfg_config_t config = WIFI_CFG_DEFAULT_CONFIG();
+
+        config.provisioning_mode = WIFI_PROV_ON_FAILURE;
+        config.enable_ap = true;
+        config.stop_provisioning_on_connect = false;
+        config.http_post_prov_mode = WIFI_HTTP_FULL;
+
+        err = wifi_cfg_init(&config);
+        if (err != ESP_OK)
+            return err;
+
+        err = wifi_cfg_start_ap(nullptr);
+        if (err != ESP_OK)
+            return err;
+
+        return ESP_OK;
+    }
+}
